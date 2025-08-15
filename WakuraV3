@@ -1,0 +1,55 @@
+loadstring(game:HttpGet("https://raw.githubusercontent.com/AlwaysLynnz/WakuraV2/main/DevAcces"))()
+
+-- LocalScript under StarterPlayer -> StarterPlayerScripts
+
+local player = game.Players.LocalPlayer
+local screenGui = Instance.new("ScreenGui")
+screenGui.Parent = player:WaitForChild("PlayerGui")
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0.5, 0, 0.3, 0)
+frame.Position = UDim2.new(0.25, 0, 0.35, 0)
+frame.BackgroundColor3 = Color3.fromRGB(128, 0, 128)  -- Purple background
+frame.BackgroundTransparency = 0.5
+frame.BorderSizePixel = 4  -- Black outline
+frame.BorderColor3 = Color3.fromRGB(0, 0, 0)  -- Black outline
+frame.Parent = screenGui
+
+local textLabel = Instance.new("TextLabel")
+textLabel.Size = UDim2.new(1, 0, 1, 0)
+textLabel.Position = UDim2.new(0, 0, 0, 0)
+textLabel.Text = "Script is loading. Please wait... -Wakura Hub On Top"
+textLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+textLabel.TextSize = 24
+textLabel.TextWrapped = true
+textLabel.BackgroundTransparency = 1
+textLabel.Font = Enum.Font.SourceSans -- Minecraft-like font alternative
+textLabel.Parent = frame
+
+-- Function to create the fade effect
+local function fadeText()
+    while true do
+        textLabel.TextTransparency = 0
+        textLabel:TweenTransparency(1, 1, Enum.EasingStyle.Linear, Enum.EasingDirection.InOut, 2, true)
+        wait(2)
+        textLabel.TextTransparency = 1
+        textLabel:TweenTransparency(0, 1, Enum.EasingStyle.Linear, Enum.EasingDirection.InOut, 2, true)
+        wait(2)
+    end
+end
+
+-- Function to disappear and shrink the frame
+local function disappear()
+    local waitTime = math.random(120, 320)
+    wait(waitTime)
+    
+    frame:TweenSize(UDim2.new(0.3, 0, 0.2, 0), "Out", "Quad", 0.5, true)
+    textLabel.Text = "Script loaded! Enjoy!"
+    
+    wait(1)
+    screenGui:Destroy()
+end
+
+-- Start the text fade animation and the disappear function
+spawn(fadeText)
+disappear()
